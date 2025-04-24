@@ -10,7 +10,13 @@ function Game() {
         <span className="text-5xl font-bold font-pacifico p-1 md:p-5 m-2">or</span>
         <GameCard />
       </div >
-      <button className="flex p-4 bg-amber-500 rounded-3xl justify-center">continue</button>
+
+      <button className="relative inline-flex items-center text-2xl justify-center p-0.5 my-4 me-2 overflow-hidden font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white cursor-pointer">
+        <span className="relative px-6 py-4 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent">
+          Next
+        </span>
+      </button>
+
     </div>
   )
 }
