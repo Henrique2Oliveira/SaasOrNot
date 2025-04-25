@@ -82,7 +82,7 @@ function Game() {
       {showAnswers &&
 
         <button
-          className="relative inline-flex items-center font-oxanium text-2xl md:text-3xl hover:scale-105 duration-75 justify-center px-4 py-2 my-4 me-2  overflow-hidden font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white cursor-pointer"
+          className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-3 my-8 me-2  overflow-hidden font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white cursor-pointer"
           onClick={() => {
             setId(id + 1);
           }}
