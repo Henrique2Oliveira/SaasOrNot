@@ -1,43 +1,38 @@
 import { prisma } from '@/lib/prisma';
-import { NextResponse } from 'next/server';
+import { NextResponse, NextRequest } from 'next/server';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const id = parseInt(request.nextUrl.searchParams.get('id') || '1', 10);
+
   try {
-    const game = await prisma.game.findFirst();
-
-    if (!game) {
-      return NextResponse.json({ message: 'No data found' }, { status: 404 });
-    }
-
-    const result = await prisma.game.findFirst({
-      select: {
-        id: true,
+    const game = await prisma.game.findFirst({
+      where: {
+        id,
+      },
+      include: {
         SuccessIdeasGameCards: {
           select: {
             description: true,
             answer_text: true,
           },
-          where: {
-            id: game.id_success_idea
-          }
         },
         BadIdeasGameCards: {
           select: {
             description: true,
             answer_text: true,
           },
-          where: {
-            id: game.id_wrong_idea
-          }
-        }
-      }
+        },
+      },
     });
 
-    // Convert BigInt to Number if needed
+    if (!game) {
+      return NextResponse.json({ message: 'No game found with the given ID' }, { status: 404 });
+    }
+
     const safeResult = {
-      id: Number(result.id),
-      successIdea: result.successIdea,
-      wrongIdea: result.wrongIdea
+      id: Number(game.id),
+      successIdea: game.SuccessIdeasGameCards,
+      wrongIdea: game.BadIdeasGameCards,
     };
 
     return NextResponse.json(safeResult);
