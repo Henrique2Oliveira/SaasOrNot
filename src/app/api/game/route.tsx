@@ -1,13 +1,26 @@
+import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { NextResponse, NextRequest } from 'next/server';
 
+const idSchema = z.number().int().positive();
+
 export async function GET(request: NextRequest) {
-  const id = parseInt(request.nextUrl.searchParams.get('id') || '1', 10);
+  const idParam = request.nextUrl.searchParams.get('id');
+
+  if (!idParam) {
+    return NextResponse.json({ message: 'id is required' }, { status: 400 });
+  }
+
+  const id = idSchema.safeParse(Number(idParam));
+
+  if (!id.success) {
+    return NextResponse.json({ message: 'id must be a positive integer' }, { status: 400 });
+  }
 
   try {
     const game = await prisma.game.findFirst({
       where: {
-        id,
+        id: id.data,
       },
       include: {
         SuccessIdeasGameCards: {
@@ -26,7 +39,7 @@ export async function GET(request: NextRequest) {
     });
 
     if (!game) {
-      return NextResponse.json({ message: 'No game found with the given ID' }, { status: 404 });
+      return NextResponse.json({ message: 'No game found' }, { status: 404 });
     }
 
     const safeResult = {

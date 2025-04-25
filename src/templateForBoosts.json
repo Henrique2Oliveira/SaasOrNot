@@ -1,0 +1,54 @@
+[
+  {
+    "category": "plan",
+    "examples": [
+      {
+        "title": "Define Objectives",
+        "description": "Set clear goals for the project."
+      },
+      {
+        "title": "Research",
+        "description": "Conduct market and user research."
+      },
+      {
+        "title": "Strategy",
+        "description": "Develop a comprehensive strategy."
+      }
+    ]
+  },
+  {
+    "category": "build",
+    "examples": [
+      {
+        "title": "Design",
+        "description": "Create wireframes and prototypes."
+      },
+      {
+        "title": "Development",
+        "description": "Implement the design using code."
+      },
+      {
+        "title": "Testing",
+        "description": "Conduct tests to ensure quality."
+      }
+    ]
+  },
+  {
+    "category": "ship",
+    "examples": [
+      {
+        "title": "Deployment",
+        "description": "Deploy the application to production."
+      },
+      {
+        "title": "Launch",
+        "description": "Officially release the product."
+      },
+      {
+        "title": "Feedback",
+        "description": "Gather user feedback for improvements."
+      }
+    ]
+  }
+
+]

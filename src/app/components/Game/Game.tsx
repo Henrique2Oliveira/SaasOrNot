@@ -3,6 +3,19 @@
 import { useState, useEffect } from 'react';
 import GameCard from "./GameCard"
 
+// const list_names = [
+//   "Which one of these ideas became a success?",
+//   "Can you guess which idea took off?",
+//   "One of these ideas succeeded — which one?",
+//   "Which one turned into a real business?",
+//   "Which startup made it big?",
+//   "Spot the winning idea!",
+//   "Guess the success story!",
+//   "Which one became a real product?",
+//   "Which idea actually worked?",
+//   "Only one of these made it — can you find it?",
+// ];
+
 interface GameData {
   successIdea: {
     description: string;
@@ -24,9 +37,15 @@ function Game() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await fetch(`/api?id=${id}`); // Use id state in fetch URL
+        setLoading(true);
+        const response = await fetch(`/api/game?id=${id}`); // Use id state in fetch URL
         const data = await response.json();
+        if(response.status == 404) {
+          setId(1);
+        }
+        else{
         setGameData(data);
+        }
         setShowAnswers(false)
       } catch (error) {
         console.error(error);
@@ -48,22 +67,26 @@ function Game() {
   }, []);
 
   if (loading) {
-    return <div role="status">
+    return <div role="status" className='flex flex-col items-center justify-center h-screen'>
       <p className="animate-pulse">Generating startup ideas...</p>
     </div>;
   }
 
-  if (!gameData) {
-    return <div>No data found</div>;
+  if (!gameData ) {
+    return <div className='flex flex-col items-center justify-center h-screen'>No data found</div>;
   }
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex flex-col md:flex-row items-center justify-center md:space-x-4 space-y-4 md:space-y-0 text-[1rem] md:text-1xl lg:text-2xl">
+    <div className="flex flex-col items-center h-screen justify-center p-4 pb-50">
+      <h1 className="text-3xl md:text-5xl font-pacifico text-center my-10">
+        Which one became a real product?
+      </h1>
+      <div className="flex flex-col md:flex-row items-center justify-center  space-y-4 md:space-y-0 text-[1rem] md:text-1xl lg:text-2xl">
 
         <GameCard
           description={gameData?.successIdea?.description}
           answerText={gameData?.successIdea?.answer_text}
+          // percent={gameData?.percent}
           showAnswer={showAnswers}
           onClick={() => setShowAnswers(true)}
         />
@@ -73,6 +96,7 @@ function Game() {
         <GameCard
           description={gameData?.wrongIdea?.description}
           answerText={gameData?.wrongIdea?.answer_text}
+          // percent={100 - gameData?.percent}
           showAnswer={showAnswers}
           onClick={() => setShowAnswers(true)}
         />
@@ -82,7 +106,7 @@ function Game() {
       {showAnswers &&
 
         <button
-          className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-3 my-8 me-2  overflow-hidden font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white cursor-pointer"
+          className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-6 my-8 me-2  overflow-hidden font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white cursor-pointer"
           onClick={() => {
             setId(id + 1);
           }}
