@@ -1,21 +1,11 @@
-"use client";
-
 import Link from 'next/link';
-import { useRouter } from "next/navigation";
 
 function Navbar() {
-  const router = useRouter();
-
-  const handleClick = () => {
-    router.replace("/"); // navigate
-    router.refresh();    // force reload the page (fetch new data, reset state)
-  };
-
   return (
     <nav>
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 h-26 md:h-32 shadow-2xl">
         <div className="flex flex-col items-center justify-center h-16 pt-10 md:pt-16">
-          <Link href="/" onClick={handleClick}>
+          <Link href="/">
             <div className="flex-shrink-0 text-white text-2xl text-center sm:text-4xl px-0 md:px-15 font-bold font-pacifico cursor-pointer">
               SaaS <span className='text-[#F29F58]'>or not</span>
             </div>

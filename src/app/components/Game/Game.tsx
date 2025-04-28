@@ -32,6 +32,7 @@ function Game() {
 
   const [gameData, setGameData] = useState<GameData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [orderChanged, setOrderChanged] = useState(Math.random() < 0.5);
   const [showAnswers, setShowAnswers] = useState(false);
   const [id, setId] = useState(1); // Initialize id state with 1
 
@@ -43,6 +44,7 @@ function Game() {
         const data = await response.json();
         if (response.status == 404) {
           setId(1);
+          setOrderChanged(Math.random() < 0.5)
         }
         else {
           setGameData(data);
@@ -68,11 +70,20 @@ function Game() {
   }, []);
 
   if (loading) {
+    const textOptions = [
+      'Loading a new game',
+      'Preparing a fresh idea',
+      'Assembling your next big guess',
+      'Testing your entrepreneurial radar',
+      'Decrypting startup secrets'
+    ];
+    const randomIndex = Math.floor(Math.random() * textOptions.length);
+    const text = textOptions[randomIndex];
     return (
-      <div className="flex flex-col items-center justify-center h-screen text-[1rem] md:text-1xl lg:text-2xl animate-pulse">
-        <div className="text-center">
-          <span className="mr-2">Loading...</span>
-          <span role="img" aria-label="loading"> </span>
+      <div className="flex flex-col items-center justify-center h-screen text-center text-[1rem] md:text-1xl lg:text-2xl animate-pulse">
+        <div className="text-center ">
+          <div className="mx-auto w-8 h-8 border-4 border-white border-t-transparent rounded-full animate-spin "></div>
+          <span>{text}</span>
         </div>
       </div>
     );
@@ -106,8 +117,8 @@ function Game() {
           className=" md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:h-[320px] md:min-w-[300px] "
         >
           <GameCard
-            description={loading ? "Generating startup ideas..." : gameData?.successIdea?.description}
-            answerText={gameData?.successIdea?.answer_text}
+            description={loading ? "Generating startup ideas..." : orderChanged ? gameData?.wrongIdea?.description : gameData?.successIdea?.description}
+            answerText={orderChanged ? gameData?.wrongIdea?.answer_text : gameData?.successIdea?.answer_text}
             // percent={gameData?.percent}
             showAnswer={showAnswers}
             onClick={() => setShowAnswers(true)}
@@ -122,8 +133,8 @@ function Game() {
           className=" md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:h-[320px]  md:min-w-[300px]"
         >
           <GameCard
-            description={loading ? "Generating startup ideas..." : gameData?.wrongIdea?.description}
-            answerText={gameData?.wrongIdea?.answer_text}
+            description={loading ? "Generating startup ideas..." : orderChanged ? gameData?.successIdea?.description : gameData?.wrongIdea?.description}
+            answerText={orderChanged ? gameData?.successIdea?.answer_text : gameData?.wrongIdea?.answer_text}
             // percent={gameData?.percent}
             showAnswer={showAnswers}
             onClick={() => setShowAnswers(true)}
