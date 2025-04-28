@@ -5,7 +5,8 @@ import boosts from "../templateForBoosts.json";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 pb-45">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 pb-45 ">
+
 
       <Game />
 

@@ -1,5 +1,6 @@
 "use client"
 
+import { motion } from "framer-motion";
 import { useState, useEffect } from 'react';
 import GameCard from "./GameCard"
 
@@ -40,11 +41,11 @@ function Game() {
         setLoading(true);
         const response = await fetch(`/api/game?id=${id}`); // Use id state in fetch URL
         const data = await response.json();
-        if(response.status == 404) {
+        if (response.status == 404) {
           setId(1);
         }
-        else{
-        setGameData(data);
+        else {
+          setGameData(data);
         }
         setShowAnswers(false)
       } catch (error) {
@@ -67,43 +68,71 @@ function Game() {
   }, []);
 
   if (loading) {
-    return <div role="status" className='flex flex-col items-center justify-center h-screen'>
-      <p className="animate-pulse">Generating startup ideas...</p>
-    </div>;
+    return (
+      <div className="flex flex-col items-center justify-center h-screen text-[1rem] md:text-1xl lg:text-2xl animate-pulse">
+        <div className="text-center">
+          <span className="mr-2">Loading...</span>
+          <span role="img" aria-label="loading"> </span>
+        </div>
+      </div>
+    );
   }
-
-  if (!gameData ) {
-    return <div className='flex flex-col items-center justify-center h-screen'>No data found</div>;
+  if (!gameData) {
+    return (
+      <div className="flex flex-col items-center justify-center h-screen text-[1rem] md:text-1xl lg:text-2xl">
+        <div className="text-center">
+          <span className="text-2xl font-bold">No data found</span>
+          <p className="text-lg">
+            Sorry, something went wrong. We&apos;ll try again. <br />
+            In the meantime, you can try refreshing the page or coming back later.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="flex flex-col items-center h-screen justify-center p-4 pb-50">
+    <div className="flex flex-col items-center h-screen justify-center p-4 pb-10 ">
       <h1 className="text-3xl md:text-5xl font-pacifico text-center my-10">
         Which one became a real product?
       </h1>
       <div className="flex flex-col md:flex-row items-center justify-center  space-y-4 md:space-y-0 text-[1rem] md:text-1xl lg:text-2xl">
 
-        <GameCard
-          description={gameData?.successIdea?.description}
-          answerText={gameData?.successIdea?.answer_text}
-          // percent={gameData?.percent}
-          showAnswer={showAnswers}
-          onClick={() => setShowAnswers(true)}
-        />
-
+        <motion.div
+          initial={{ x: 200, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: -200, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className=" md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:h-[320px] md:min-w-[300px] "
+        >
+          <GameCard
+            description={loading ? "Generating startup ideas..." : gameData?.successIdea?.description}
+            answerText={gameData?.successIdea?.answer_text}
+            // percent={gameData?.percent}
+            showAnswer={showAnswers}
+            onClick={() => setShowAnswers(true)}
+          />
+        </motion.div>
         <span className="text-5xl font-bold font-pacifico p-1 md:p-5 m-2 animate-bounce">or</span>
-
-        <GameCard
-          description={gameData?.wrongIdea?.description}
-          answerText={gameData?.wrongIdea?.answer_text}
-          // percent={100 - gameData?.percent}
-          showAnswer={showAnswers}
-          onClick={() => setShowAnswers(true)}
-        />
-
+        <motion.div
+          initial={{ x: 200, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: -200, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className=" md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:h-[320px]  md:min-w-[300px]"
+        >
+          <GameCard
+            description={loading ? "Generating startup ideas..." : gameData?.wrongIdea?.description}
+            answerText={gameData?.wrongIdea?.answer_text}
+            // percent={gameData?.percent}
+            showAnswer={showAnswers}
+            onClick={() => setShowAnswers(true)}
+          />
+        </motion.div>
 
       </div>
-      {showAnswers &&
+      {
+        showAnswers &&
 
         <button
           className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-6 my-8 me-2  overflow-hidden font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white cursor-pointer"
@@ -114,7 +143,7 @@ function Game() {
           Next
         </button>
       }
-    </div>
+    </div >
   );
 }
 
