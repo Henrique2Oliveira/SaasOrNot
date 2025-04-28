@@ -28,6 +28,7 @@ interface GameData {
   };
 }
 
+
 function Game() {
 
   const [gameData, setGameData] = useState<GameData | null>(null);
@@ -105,7 +106,7 @@ function Game() {
   return (
     <div className="flex flex-col items-center h-screen justify-center p-4 pb-10 ">
       <h1 className="text-3xl md:text-5xl font-pacifico text-center my-10">
-        Which one became a real product?
+        Which startup actually worked?
       </h1>
       <div className="flex flex-col md:flex-row items-center justify-center  space-y-4 md:space-y-0 text-[1rem] md:text-1xl lg:text-2xl">
 

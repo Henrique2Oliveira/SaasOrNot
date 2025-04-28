@@ -1,54 +1,60 @@
 [
   {
-    "category": "plan",
+    "category": "📝Start Planning",
     "examples": [
       {
         "title": "Define Objectives",
-        "description": "Set clear goals for the project."
-      },
-      {
-        "title": "Research",
-        "description": "Conduct market and user research."
-      },
-      {
-        "title": "Strategy",
-        "description": "Develop a comprehensive strategy."
+        "description": "Set clear goals for the project.",
+        "img": "/image.jpg",
+        "link": "https://www.atlassian.com/agile/project-planning"
       }
     ]
   },
   {
-    "category": "build",
+    "category": "🚧Develop and Build",
     "examples": [
       {
         "title": "Design",
-        "description": "Create wireframes and prototypes."
+        "description": "Create wireframes and prototypes.",
+        "img": "/image.jpg",
+        "link": "https://www.figma.com/"
       },
       {
         "title": "Development",
-        "description": "Implement the design using code."
+        "description": "Implement the design using code.",
+        "img": "/image.jpg",
+        "link": "https://code.visualstudio.com/"
       },
       {
         "title": "Testing",
-        "description": "Conduct tests to ensure quality."
+        "description": "Conduct tests to ensure quality.",
+        "img": "/image.jpg",
+        "link": "https://jestjs.io/"
       }
     ]
   },
   {
-    "category": "ship",
+    "category": "📢Ship, Market and Sell",
     "examples": [
       {
         "title": "Deployment",
-        "description": "Deploy the application to production."
+        "description": "Deploy the application to production.",
+        "img": "/image.jpg",
+        "link": "https://vercel.com/"
       },
       {
         "title": "Launch",
-        "description": "Officially release the product."
+        "description": "Officially release the product.",
+        "img": "/image.jpg",
+        "link": "https://producthunt.com/"
       },
       {
         "title": "Feedback",
-        "description": "Gather user feedback for improvements."
+        "description": "Gather user feedback for improvements.",
+        "img": "/image.jpg",
+        "link": "https://www.uservoice.com/"
       }
     ]
   }
-
 ]
+
