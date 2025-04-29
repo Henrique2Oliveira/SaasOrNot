@@ -5,11 +5,11 @@ interface GameCardProps {
   description: string;
   answerText: string;
   showAnswer: boolean;
-  // percent: number;
+  percent: number;
   onClick?: () => void;
 }
 
-function GameCard({ description, answerText, showAnswer, onClick }: GameCardProps) {
+function GameCard({ description, answerText, showAnswer, onClick, percent }: GameCardProps) {
   return (
 
       <div
@@ -19,7 +19,7 @@ function GameCard({ description, answerText, showAnswer, onClick }: GameCardProp
         <div className="text-lg md:text-xl xl:text-2xl ">
           {!showAnswer && <p>{description}</p>}
           {showAnswer && <p>{answerText}</p>}
-          {showAnswer && <CountUp end={22} suffix="%" duration={2} className="text-2xl m-5"/>}
+          {showAnswer && <CountUp end={percent} suffix="%" duration={2} className="text-2xl m-5"/>}
         </div>
       </div>
   );

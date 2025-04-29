@@ -7,6 +7,8 @@ import Confetti from 'react-confetti'
 
 
 interface GameData {
+  id: number;
+  percent: number;
   successIdea: {
     description: string;
     answer_text: string;
@@ -37,7 +39,7 @@ function Game() {
         const response = await fetch(`/api/game?id=${id}`); // Use id state in fetch URL
         const data = await response.json();
         setOrderChanged(Math.random() < 0.5)
-        if (response.status == 404) {
+        if (response.status == 404) { // reset content
           setId(1);
         }
         else {
@@ -109,17 +111,17 @@ function Game() {
         <AnimatePresence mode="wait">
           <motion.div
             key={`card-1-${id}`}
-            initial={{ x: 200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: -400, opacity: 0 }}
+            initial={{ x: -400, rotateZ: 15, opacity: 0 }}
+            animate={{ x: 0, rotateZ: 0, opacity: 1 }}
+            exit={{ x: -400, rotateZ: -15, opacity: 0 }}
             transition={{ duration: 0.25 }}
             className="md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:h-[320px] md:min-w-[300px]"
           >
             <GameCard
-              description={loading ? "Generating startup ideas..." : orderChanged ? gameData?.wrongIdea?.description : gameData?.successIdea?.description}
+              description={orderChanged ? gameData?.wrongIdea?.description : gameData?.successIdea?.description || "Loading..."}
               answerText={orderChanged ? gameData?.wrongIdea?.answer_text : gameData?.successIdea?.answer_text}
               showAnswer={showAnswers}
-              // percent={gameData?.percent}
+              percent={gameData?.percent}
               onClick={() => {
                 setShowAnswers(true);
                 if (!orderChanged && !loading && !showAnswers) setConfetti(true);
@@ -133,17 +135,17 @@ function Game() {
         <AnimatePresence mode="wait">
           <motion.div
             key={`card-2-${id}`}
-            initial={{ x: 200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: -400, opacity: 0 }}
+            initial={{ x: 400, rotateZ: -15, opacity: 0 }}
+            animate={{ x: 0, rotateZ: 0, opacity: 1 }}
+            exit={{ x: 400, rotateZ: 15, opacity: 0 }}
             transition={{ duration: 0.25 }}
             className="md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:h-[320px] md:min-w-[300px]"
           >
             <GameCard
-              description={loading ? "Generating startup ideas..." : orderChanged ? gameData?.successIdea?.description : gameData?.wrongIdea?.description}
+              description={orderChanged ? gameData?.successIdea?.description : gameData?.wrongIdea?.description || "Loading..."}
               answerText={orderChanged ? gameData?.successIdea?.answer_text : gameData?.wrongIdea?.answer_text}
               showAnswer={showAnswers}
-              // percent={gameData?.percent}
+              percent={gameData?.percent}
               onClick={() => {
                 setShowAnswers(true)
                 if (orderChanged && !loading && !showAnswers) setConfetti(true)
@@ -169,7 +171,6 @@ function Game() {
       {confetti && <Confetti
         gravity={1}
         height={window.innerHeight + 200}
-        width={window.innerWidth}
         numberOfPieces={150}
       />}
     </div >
