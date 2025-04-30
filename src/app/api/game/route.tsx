@@ -36,7 +36,6 @@ export async function GET(request: NextRequest) {
         },
       },
     });
-    console.log(game);
     if (!game) {
       return NextResponse.json({ message: 'No game found, reset the game' }, { status: 404 });
     }

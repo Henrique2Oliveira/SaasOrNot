@@ -11,10 +11,11 @@ const RealLifeBoosterCard = () => {
         <p className="text-[#e4e4e4] text-1xl md:text-2xl font-oxanium pb-4">Train your mind to find success ideas</p>
       </div>
 
-      <div className="flex flex-col justify-center text-[1rem] md:text-1xl lg:text-2xl md:w-[80%] font-oxanium">
+      <div className="flex flex-col justify-center text-[1rem] md:text-1xl lg:text-2xl md:w-[80%] text-center font-oxanium">
         {boosts.map((boost, boostIndex) => (
           <div key={boostIndex}>
-            <h2 className="text-3xl md:text-5xl my-7 text-center font-pacifico">{boost.category}</h2>
+            <h2 className="text-3xl md:text-5xl my-7 text-center">{boost.category}</h2>
+            <p className='text-sm md:text-base lg:text-lg'>{boost.categoryText}</p>
             <ul className="justify-center flex flex-wrap p-2 gap-4">
               {boost.examples.map((example, exampleIndex) => (
                 <li key={`${boostIndex}-${exampleIndex}`} className="mx-7 my-5 text-center inline-block max-w-[550px]">
@@ -31,7 +32,7 @@ const RealLifeBoosterCard = () => {
           </div>
         ))}
       </div>
-      <p className='my-6 text-sm text-center text-[#e4e4e4]'><i>Disclosure: Some of the links to books on this page are affiliate links. This means that if you click and make a purchase, we may earn a small commission at no extra cost to you. Thank you for supporting our work!</i></p>
+      <p className='mt-6 pt-10 text-sm text-center text-[#e4e4e4]'><i>Disclosure: Some of the links to books on this page are affiliate links. This means that if you click and make a purchase, we may earn a small commission at no extra cost to you. Thank you for supporting our work!</i></p>
     </>
   )
 }

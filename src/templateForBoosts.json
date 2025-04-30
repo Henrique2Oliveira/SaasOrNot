@@ -1,6 +1,7 @@
 [
   {
     "category": "📝Start Planning",
+    "categoryText": "\"A goal without a plan is just a wish.\" - Antoine de Saint-Exup ry",
     "examples": [
       {
         "title": "Define Objectives",
@@ -12,6 +13,7 @@
   },
   {
     "category": "💻Develop and Build",
+    "categoryText": "\"Software is like gardening. You plant seeds, you nurture, you watch it grow.\" - Kent Beck",
     "examples": [
       {
         "title": "Design",
@@ -35,6 +37,7 @@
   },
   {
     "category": "📢Ship, Market and Sell",
+    "categoryText": "\"The best marketing doesn't feel like marketing.\" - Tom Fishburne",
     "examples": [
       {
         "title": "Deployment",

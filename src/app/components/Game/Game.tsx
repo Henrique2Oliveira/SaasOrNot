@@ -3,7 +3,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from 'react';
 import GameCard from "./GameCard"
-import Confetti from 'react-confetti'
 
 
 interface GameData {
@@ -27,25 +26,23 @@ function Game() {
   const [orderChanged, setOrderChanged] = useState(Math.random() < 0.5);
   const [showAnswers, setShowAnswers] = useState(false);
   const [id, setId] = useState(1); // Initialize id state with 1
-  const [confetti, setConfetti] = useState(false);
 
   useEffect(() => {
     let timeoutId: number;
     async function fetchData() {
       try {
         setLoading(true);
-        setConfetti(false)
         setGameData(null);
         const response = await fetch(`/api/game?id=${id}`); // Use id state in fetch URL
         const data = await response.json();
         setOrderChanged(Math.random() < 0.5)
-        if (response.status == 404) { // reset content
+        if (response.status == 404) { // reset content when reach the end
           setId(1);
         }
         else {
           setGameData(data);
         }
-        setShowAnswers(false)
+        setShowAnswers(false) //maybe duplicate, but just in case
       } catch (error) {
         console.error(error);
         setGameData(null);
@@ -57,9 +54,9 @@ function Game() {
     function delayedFetchData() {
       timeoutId = window.setTimeout(fetchData, 250);
     }
+
     delayedFetchData();
     return () => clearTimeout(timeoutId);
-
   }, [id]); // Add id to dependency array
 
   useEffect(() => {
@@ -115,16 +112,16 @@ function Game() {
             animate={{ x: 0, rotateZ: 0, opacity: 1 }}
             exit={{ x: -400, rotateZ: -15, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:h-[320px] md:min-w-[300px]"
+            className="md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:min-w-[300px]"
+
           >
             <GameCard
               description={orderChanged ? gameData?.wrongIdea?.description : gameData?.successIdea?.description || "Loading..."}
               answerText={orderChanged ? gameData?.wrongIdea?.answer_text : gameData?.successIdea?.answer_text}
               showAnswer={showAnswers}
-              percent={gameData?.percent}
+              percent={orderChanged ? gameData?.percent : 100 - gameData?.percent}
               onClick={() => {
                 setShowAnswers(true);
-                if (!orderChanged && !loading && !showAnswers) setConfetti(true);
               }}
             />
           </motion.div>
@@ -139,16 +136,16 @@ function Game() {
             animate={{ x: 0, rotateZ: 0, opacity: 1 }}
             exit={{ x: 400, rotateZ: 15, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:h-[320px] md:min-w-[300px]"
+            className="md:w-[80%] max-w-[550px] max-h-[550px] h-auto md:min-w-[300px]"
+
           >
             <GameCard
               description={orderChanged ? gameData?.successIdea?.description : gameData?.wrongIdea?.description || "Loading..."}
               answerText={orderChanged ? gameData?.successIdea?.answer_text : gameData?.wrongIdea?.answer_text}
               showAnswer={showAnswers}
-              percent={gameData?.percent}
+              percent={orderChanged ? 100 - gameData?.percent : gameData?.percent}
               onClick={() => {
                 setShowAnswers(true)
-                if (orderChanged && !loading && !showAnswers) setConfetti(true)
               }}
             />
           </motion.div></AnimatePresence>
@@ -161,21 +158,17 @@ function Game() {
           className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-6 my-8 me-2  overflow-hidden font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white cursor-pointer"
           onClick={() => {
             setId(id + 1);
+            setShowAnswers(false)
           }}
         >
           Next
         </button>
       }
 
-
-      {confetti && <Confetti
-        gravity={1}
-        height={window.innerHeight + 200}
-        numberOfPieces={150}
-      />}
     </div >
   );
 }
 
 export default Game;
+
 
