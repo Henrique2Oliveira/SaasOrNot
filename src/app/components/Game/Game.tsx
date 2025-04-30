@@ -78,8 +78,8 @@ function Game() {
     const text = textOptions[randomIndex];
     return (
       <div className="flex flex-col items-center justify-center h-screen text-center text-[1rem] md:text-1xl lg:text-2xl animate-pulse">
-        <div className="text-center ">
-          <div className="mx-auto w-8 h-8 border-4 border-white border-t-transparent rounded-full animate-spin "></div>
+        <div className="text-center">
+          <div className="mx-auto my-5 w-8 h-8 border-4 border-white border-t-transparent rounded-full animate-spin "></div>
           <span>{text}</span>
         </div>
       </div>
@@ -100,8 +100,8 @@ function Game() {
   }
 
   return (
-    <div className="flex flex-col items-center h-screen justify-center pb-10">
-      <h1 className="text-3xl md:text-5xl font-pacifico text-center my-10">
+    <div className="flex flex-col items-center h-fit min-h-screen justify-center pb-20">
+      <h1 className="text-2xl md:text-5xl font-pacifico text-center my-12">
         Which startup actually worked?
       </h1>
       <div className="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 text-[1rem] md:text-1xl lg:text-2xl">

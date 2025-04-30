@@ -7,7 +7,7 @@ export default function Home() {
 
       <Game />
 
-      <hr className="w-[80%] my-5 text-[#747474]" />
+      <hr className="md:w-[80%] w-[100%] my-5 text-[#747474]" />
 
       <RealLifeBoosterCard />
       
