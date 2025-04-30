@@ -1,8 +1,16 @@
-
 function Footer() {
   return (
     <footer className="w-full bg-gray-900 text-white py-9 mt-10">
-      <div className="max-w-7xl mx-auto px-4 text-center text-sm sm:text-base">
+      <div className="max-w-7xl mx-auto px-4 space-y-4 text-center text-sm sm:text-base">
+        <p className="text-gray-400">
+          Want to get in touch? Reach out to{" "}
+          <a
+            href="mailto:contact@startuporflop.com"
+            className="text-white hover:underline"
+          >
+            contact@startuporflop.com
+          </a>
+        </p>
         <p className="text-gray-400">
           Made with ❤️ by{" "}
           <a
@@ -20,3 +28,4 @@ function Footer() {
 }
 
 export default Footer;
+

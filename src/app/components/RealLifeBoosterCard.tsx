@@ -7,7 +7,7 @@ const RealLifeBoosterCard = () => {
   return (
     <>
       <div className="text-center my-6">
-        <h1 className="text-3xl md:text-5xl font-oxanium mb-4">Power <b className="underline">Ups</b> for  Success</h1>
+        <h1 className="text-3xl md:text-5xl font-oxanium mb-4"><b className="underline">Power Ups</b> for  Success</h1>
         <p className="text-[#e4e4e4] text-1xl md:text-2xl font-oxanium pb-4">Avoid the mistakes 90% of startups make.</p>
       </div>
 

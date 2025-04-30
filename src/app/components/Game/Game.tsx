@@ -127,7 +127,7 @@ function Game() {
           </motion.div>
         </AnimatePresence>
 
-        <span className="text-5xl font-bold font-pacifico p-1 md:p-5 m-2 animate-bounce">or</span>
+        <span className="text-4xl md:text-5xl font-bold font-pacifico p-1 md:p-5 m-2 animate-bounce">or</span>
 
         <AnimatePresence mode="wait">
           <motion.div
