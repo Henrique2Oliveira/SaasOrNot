@@ -19,7 +19,7 @@ const oxanium = Oxanium({
 
 
 export const metadata: Metadata = {
-  title: "Saas",
+  title: "SaaS or Not - guess startup ideas",
   description: "SaaS or Not is a fast-paced, addictive game where you guess which startup ideas turned into real SaaS success stories — and which ones crashed and burned test your instincts.",
 };
 

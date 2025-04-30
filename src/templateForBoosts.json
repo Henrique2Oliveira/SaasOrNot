@@ -1,0 +1,63 @@
+[
+  {
+    "category": "📝Start Planning",
+    "categoryText": "\"A goal without a plan is just a wish.\" - Antoine de Saint-Exup ry",
+    "examples": [
+      {
+        "title": "Define Objectives",
+        "description": "Set clear goals for the project.",
+        "img": "/image.jpg",
+        "link": "https://www.atlassian.com/agile/project-planning"
+      }
+    ]
+  },
+  {
+    "category": "💻Develop and Build",
+    "categoryText": "\"Software is like gardening. You plant seeds, you nurture, you watch it grow.\" - Kent Beck",
+    "examples": [
+      {
+        "title": "Design",
+        "description": "Create wireframes and prototypes.",
+        "img": "/image.jpg",
+        "link": "https://www.figma.com/"
+      },
+      {
+        "title": "Development",
+        "description": "Implement the design using code.",
+        "img": "/image.jpg",
+        "link": "https://code.visualstudio.com/"
+      },
+      {
+        "title": "Testing",
+        "description": "Conduct tests to ensure quality.",
+        "img": "/image.jpg",
+        "link": "https://jestjs.io/"
+      }
+    ]
+  },
+  {
+    "category": "📢Ship, Market and Sell",
+    "categoryText": "\"The best marketing doesn't feel like marketing.\" - Tom Fishburne",
+    "examples": [
+      {
+        "title": "Deployment",
+        "description": "Deploy the application to production.",
+        "img": "/image.jpg",
+        "link": "https://vercel.com/"
+      },
+      {
+        "title": "Launch",
+        "description": "Officially release the product.",
+        "img": "/image.jpg",
+        "link": "https://producthunt.com/"
+      },
+      {
+        "title": "Feedback",
+        "description": "Gather user feedback for improvements.",
+        "img": "/image.jpg",
+        "link": "https://www.uservoice.com/"
+      }
+    ]
+  }
+]
+
