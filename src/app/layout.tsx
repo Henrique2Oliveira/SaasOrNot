@@ -29,7 +29,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" >
+      <head>
+        <meta name="color-scheme" content="light" />
+      </head>
       <body
         className={`${pacifico.variable} ${oxanium.variable} antialiased`}
       >
