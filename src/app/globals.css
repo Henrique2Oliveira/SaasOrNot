@@ -4,11 +4,17 @@
   --background: #1B1833;
   --foreground: #ffffff;
 
+
+}
+
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-pacifico: 'Pacifico', cursive;
   --font-oxanium: 'Oxanium', sans-serif;
+
 }
+
 
 body {
   background: var(--background);

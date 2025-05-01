@@ -18,7 +18,7 @@ const RealLifeBoosterCard = () => {
             <p className='text-sm md:text-base lg:text-lg'>{boost.categoryText}</p>
             <ul className="justify-center flex flex-wrap p-2 gap-4">
               {boost.examples.map((example, exampleIndex) => (
-                <li key={`${boostIndex}-${exampleIndex}`} className="mx-7 my-5 text-center inline-block md:max-w-[30%]">
+                <li key={`${boostIndex}-${exampleIndex}`} className="mx-7 my-5 text-center inline-block md:max-w-[20%]">
                   <div className="bg-[#0000001a] shadow-lg rounded-lg p-8 md:p-10 hover:scale-104 hover:rotate-2 transition duration-100 ease-in-out">
                     <Link href={example.link} target="blank" className="items-center justify-center flex flex-col text-center">
                       <Image src={example.img} className="shrink-1" width={200} height={200} alt={`Book cover - ${example.title}`} />
