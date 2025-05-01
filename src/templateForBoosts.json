@@ -4,10 +4,16 @@
     "categoryText": "\"A goal without a plan is just a wish.\" - Antoine de Saint-Exup ry",
     "examples": [
       {
-        "title": "The Lean Startup – Eric Ries",
-        "description": "Teaches you how to validate ideas quickly, iterate fast, and avoid wasting time building products no one wants.",
-        "img": "/image.jpg",
-        "link": "https://www.atlassian.com/agile/project-planning"
+        "title": "Zero To One",
+        "description": "If you want to build a better future, you must believe in secrets.",
+        "img": "/71uAI28kJul._SL1500_.jpg",
+        "link": "https://www.amazon.com/Zero-Peter-Thiel-Blake-Masters/dp/0753555204?pd_rd_w=NzyL8&content-id=amzn1.sym.dcf559c6-d374-405e-a13e-133e852d81e1&pf_rd_p=dcf559c6-d374-405e-a13e-133e852d81e1&pf_rd_r=H92Q9N4BQYJHYF2V7KER&pd_rd_wg=foPSm&pd_rd_r=c725f64c-43ed-4de0-8cb0-263f402f60ea&pd_rd_i=0753555204&psc=1&linkCode=ll1&tag=startuporflop-20&linkId=198ab6a643ae562a9d4b5e6b3cc594d9&language=en_US&ref_=as_li_ss_tl"
+      },
+      {
+        "title": "Start With Why",
+        "description": "Because in business it doesn't matter what you do, it matters why you do it.",
+        "img": "/startwithwhy.jpg",
+        "link": "https://www.amazon.com/dp/0241958229?mcid=ca56d129829b35b38d746477d2d85948&hvadid=718194439437&hvpos=&hvnetw=g&hvrand=13531219550721752543&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=20881&hvtargid=pla-448425245675&psc=1&gad_source=1&linkCode=ll1&tag=startuporflop-20&linkId=808c22e34d056f095b347cd1bf2838c7&language=en_US&ref_=as_li_ss_tl"
       }
     ]
   },
@@ -42,4 +48,3 @@
     ]
   }
 ]
-

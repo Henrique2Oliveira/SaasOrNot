@@ -46,7 +46,6 @@ export async function GET(request: NextRequest) {
       wrongIdea: game.BadIdeasGameCards,
       percent: game.percent,
     };
-
     return NextResponse.json(safeResult);
 
   } catch (error) {
