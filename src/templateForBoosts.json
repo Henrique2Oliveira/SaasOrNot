@@ -4,8 +4,8 @@
     "categoryText": "\"A goal without a plan is just a wish.\" - Antoine de Saint-Exup ry",
     "examples": [
       {
-        "title": "Define Objectives",
-        "description": "Set clear goals for the project.",
+        "title": "The Lean Startup – Eric Ries",
+        "description": "Teaches you how to validate ideas quickly, iterate fast, and avoid wasting time building products no one wants.",
         "img": "/image.jpg",
         "link": "https://www.atlassian.com/agile/project-planning"
       }
@@ -16,22 +16,10 @@
     "categoryText": "\"Software is like gardening. You plant seeds, you nurture, you watch it grow.\" - Kent Beck",
     "examples": [
       {
-        "title": "Design",
-        "description": "Create wireframes and prototypes.",
-        "img": "/image.jpg",
-        "link": "https://www.figma.com/"
-      },
-      {
-        "title": "Development",
-        "description": "Implement the design using code.",
-        "img": "/image.jpg",
-        "link": "https://code.visualstudio.com/"
-      },
-      {
-        "title": "Testing",
-        "description": "Conduct tests to ensure quality.",
-        "img": "/image.jpg",
-        "link": "https://jestjs.io/"
+        "title": "Build your SaaS in 14 days",
+        "description": "Learn to code in weeks, not years. Everything you need to know to build your own SaaS",
+        "img": "/codefast.png",
+        "link": "https://codefa.st/?via=startuporflop"
       }
     ]
   },
@@ -40,22 +28,16 @@
     "categoryText": "\"The best marketing doesn't feel like marketing.\" - Tom Fishburne",
     "examples": [
       {
-        "title": "Deployment",
-        "description": "Deploy the application to production.",
+        "title": "This is Marketing",
+        "description": "You Can’t Be Seen Until You Learn To See",
         "img": "/image.jpg",
-        "link": "https://vercel.com/"
+        "link": "https://www.amazon.com/dp/0241370140?mcid=2be42741db173d4fac5a821c504de38c&hvadid=718314728544&hvpos=&hvnetw=g&hvrand=18294441536099107713&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=20881&hvtargid=pla-551765662034&psc=1&gad_source=1&linkCode=ll1&tag=startuporflop-20&linkId=eba47a2313470a81ecba488007ea5da1&language=en_US&ref_=as_li_ss_tl"
       },
       {
-        "title": "Launch",
-        "description": "Officially release the product.",
-        "img": "/image.jpg",
-        "link": "https://producthunt.com/"
-      },
-      {
-        "title": "Feedback",
-        "description": "Gather user feedback for improvements.",
-        "img": "/image.jpg",
-        "link": "https://www.uservoice.com/"
+        "title": "How To Make Offers",
+        "description": "$100M Offers: How To Make Offers So Good People Feel Stupid Saying No",
+        "img": "/61OBun-epVL._SL1360_.jpg",
+        "link": "https://www.amazon.com/dp/173747574X?mcid=ce2b34b5700d373482b56a3849ecac41&hvadid=718314728544&hvpos=&hvnetw=g&hvrand=18294441536099107713&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=20881&hvtargid=pla-2353325735659&psc=1&gad_source=1&linkCode=ll1&tag=startuporflop-20&linkId=29e4593119c18c1269934a3e5bb912f7&language=en_US&ref_=as_li_ss_tl"
       }
     ]
   }

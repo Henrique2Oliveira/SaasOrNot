@@ -7,7 +7,7 @@ const RealLifeBoosterCard = () => {
   return (
     <>
       <div className="text-center my-6">
-        <h1 className="text-3xl md:text-5xl font-oxanium mb-4"><b className="underline">Power Ups</b> for  Success</h1>
+        <h1 className="text-3xl md:text-5xl font-oxanium mb-4"><b className="underline">Road Map</b> for  Success</h1>
         <p className="text-[#e4e4e4] text-1xl md:text-2xl font-oxanium pb-4">Avoid the mistakes 90% of startups make.</p>
       </div>
 
@@ -18,7 +18,7 @@ const RealLifeBoosterCard = () => {
             <p className='text-sm md:text-base lg:text-lg'>{boost.categoryText}</p>
             <ul className="justify-center flex flex-wrap p-2 gap-4">
               {boost.examples.map((example, exampleIndex) => (
-                <li key={`${boostIndex}-${exampleIndex}`} className="mx-7 my-5 text-center inline-block max-w-[550px]">
+                <li key={`${boostIndex}-${exampleIndex}`} className="mx-7 my-5 text-center inline-block md:max-w-[30%]">
                   <div className="bg-[#0000001a] shadow-lg rounded-lg p-8 md:p-10 hover:scale-104 hover:rotate-2 transition duration-100 ease-in-out">
                     <Link href={example.link} target="blank" className="items-center justify-center flex flex-col text-center">
                       <Image src={example.img} className="shrink-1" width={200} height={200} alt={`Book cover - ${example.title}`} />
