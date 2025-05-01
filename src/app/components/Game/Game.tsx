@@ -3,6 +3,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from 'react';
 import GameCard from "./GameCard"
+import Image from "next/image";
+import Link from "next/link";
 
 
 interface GameData {
@@ -25,7 +27,9 @@ function Game() {
   const [loading, setLoading] = useState(true);
   const [orderChanged, setOrderChanged] = useState(Math.random() < 0.5);
   const [showAnswers, setShowAnswers] = useState(false);
-  const [id, setId] = useState(1); // Initialize id state with 1
+  const [id, setId] = useState(1);
+  const [fetchCount, setFetchCount] = useState(0);
+  const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
     let timeoutId: number;
@@ -33,16 +37,22 @@ function Game() {
       try {
         setLoading(true);
         setGameData(null);
-        const response = await fetch(`/api/game?id=${id}`); // Use id state in fetch URL
+        const response = await fetch(`/api/game?id=${id}`);
         const data = await response.json();
-        setOrderChanged(Math.random() < 0.5)
-        if (response.status == 404) { // reset content when reach the end
+        setOrderChanged(Math.random() < 0.5);
+
+        if (response.status === 404) {
           setId(1);
-        }
-        else {
+        } else {
           setGameData(data);
+          const newFetchCount = fetchCount + 1;
+          setFetchCount(newFetchCount);
+
+          if (newFetchCount % 5 === 0) {
+            setShowBanner(true);
+          }
         }
-        setShowAnswers(false) //maybe duplicate, but just in case
+        setShowAnswers(false);
       } catch (error) {
         console.error(error);
         setGameData(null);
@@ -51,13 +61,15 @@ function Game() {
         setLoading(false);
       }
     }
+
     function delayedFetchData() {
       timeoutId = window.setTimeout(fetchData, 250);
     }
 
     delayedFetchData();
     return () => clearTimeout(timeoutId);
-  }, [id]); // Add id to dependency array
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   useEffect(() => {
     const storedId = localStorage.getItem('id'); // Get stored id from local storage
@@ -155,7 +167,7 @@ function Game() {
         showAnswers &&
 
         <button
-          className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-6 my-8 me-2  overflow-hidden font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white cursor-pointer"
+          className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-6 my-8 me-2  overflow-hidden font-medium rounded-lg group bg-gradient-to-br from-[#e0b549] to-[#d6c543] text-white dark:text-white  cursor-pointer"
           onClick={() => {
             setId(id + 1);
             setShowAnswers(false)
@@ -164,7 +176,53 @@ function Game() {
           Next
         </button>
       }
-
+      {showBanner && (
+        <AnimatePresence>
+          <motion.div
+            className="fixed inset-0 bg-[#0000005b] bg-opacity-20 flex items-center justify-center z-50 transition-all font-oxanium duration-100"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="bg-white text-black rounded-xl shadow-lg max-w-md w-full p-6 text-center relative m-2"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+            >
+              <h2 className="text-xl font-bold mb-2">Enjoying the game?</h2>
+              <Image
+                width={120}
+                height={120}
+                src="/codefast.png"
+                alt="Promo Banner"
+                className="object-cover mx-auto rounded-md mb-4"
+              />
+              <p className="mb-4">🔥 Build Faster. Launch Smarter.</p>
+              <p className="mb-4 text-lg text-gray-800">
+                Codefast helps devs ship projects 10x faster. Templates, tools, and startup kits — all in one place.
+              </p>
+              <p className="mb-6 text-sm text-gray-600 italic">Used by 5,000+ indie hackers and founders. Why not you?</p>
+              <div className="flex flex-col sm:flex-row justify-center gap-4">
+                <Link
+                  href="https://codefa.st/?via=startuporflop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-all duration-200 shadow-md"
+                >
+                  🚀 Start Building Now
+                </Link>
+                <button
+                  className="px-6 py-3 bg-gray-200 text-black rounded-lg hover:bg-gray-300 transition-all duration-200"
+                  onClick={() => setShowBanner(false)}
+                >
+                  Not Now
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      )}
     </div >
   );
 }
