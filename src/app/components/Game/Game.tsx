@@ -167,7 +167,7 @@ function Game() {
         showAnswers &&
 
         <button
-          className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-6 my-8 me-2  overflow-hidden font-medium rounded-lg group bg-gradient-to-br from-[#e0b549] to-[#d6c543] text-white dark:text-white  cursor-pointer"
+          className="relative inline-flex items-center font-oxanium text-2xl md:text-4xl hover:scale-105 duration-75 justify-center px-8 py-6 my-8 me-2  overflow-hidden font-medium rounded-lg group bg-gradient-to-br from-[#dfbf70] to-[#9e902b] text-white dark:text-white  cursor-pointer"
           onClick={() => {
             setId(id + 1);
             setShowAnswers(false)
