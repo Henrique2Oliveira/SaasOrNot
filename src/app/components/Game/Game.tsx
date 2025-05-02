@@ -6,6 +6,13 @@ import GameCard from "./GameCard"
 import Image from "next/image";
 import Link from "next/link";
 
+enum PlayerLevel {
+  INTERN = "Intern",
+  PRODUCT_MANAGER = "Product Manager",
+  VP = "VP of Product",
+  CTO = "CTO",
+  CEO = "CEO"
+}
 
 interface GameData {
   id: number;
@@ -28,8 +35,53 @@ function Game() {
   const [orderChanged, setOrderChanged] = useState(Math.random() < 0.5);
   const [showAnswers, setShowAnswers] = useState(false);
   const [id, setId] = useState(1);
+  const [points, setPoints] = useState(() => {
+    const savedPoints = localStorage.getItem('points');
+    return savedPoints ? parseInt(savedPoints, 10) : 0;
+  });
+  const [level, setLevel] = useState(() => {
+    const savedLevel = localStorage.getItem('level');
+    return savedLevel || PlayerLevel.INTERN;
+  });
   const [fetchCount, setFetchCount] = useState(0);
   const [showBanner, setShowBanner] = useState(false);
+
+  const getNextLevel = (currentPoints: number): PlayerLevel => {
+    if (currentPoints >= 40) return PlayerLevel.CEO;
+    if (currentPoints >= 30) return PlayerLevel.CTO;
+    if (currentPoints >= 20) return PlayerLevel.VP;
+    if (currentPoints >= 10) return PlayerLevel.PRODUCT_MANAGER;
+    return PlayerLevel.INTERN;
+  };
+
+  const handleCorrectAnswer = () => {
+    const newPoints = points + 1;
+    setPoints(newPoints);
+    localStorage.setItem('points', newPoints.toString());
+
+    const newLevel = getNextLevel(newPoints);
+    if (newLevel !== level) {
+      setLevel(newLevel);
+      localStorage.setItem('level', newLevel);
+    }
+  };
+  
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Check this out!',
+          text: 'I found something interesting.',
+          url: window.location.href,
+        });
+        console.log('Shared successfully');
+      } catch (error) {
+        console.error('Error sharing:', error);
+      }
+    } else {
+      alert('Sharing not supported in this browser.');
+    }
+  };
 
   useEffect(() => {
     let timeoutId: number;
@@ -113,6 +165,17 @@ function Game() {
 
   return (
     <div className="flex flex-col items-center h-fit min-h-screen justify-center pb-20">
+      <div className="w-full max-w-4xl mx-auto px-4 py-2 bg-[#29244E] rounded-lg mb-4 flex justify-between items-center">
+        <div className="text-sm md:text-base">
+          <span className="font-bold">Level:</span> {level}
+        </div>
+        <div className="text-sm md:text-base">
+          <span className="font-bold">Points:</span> {points}/50
+        </div>
+        <button onClick={handleShare} className="p-2 rounded bg-blue-600 text-white hover:bg-blue-700">
+          Share
+        </button>
+      </div>
       <h1 className="text-2xl md:text-5xl font-pacifico text-center my-12">
         Which startup actually worked?
       </h1>
@@ -133,6 +196,9 @@ function Game() {
               showAnswer={showAnswers}
               percent={orderChanged ? gameData?.percent : 100 - gameData?.percent}
               onClick={() => {
+                if (!showAnswers && !orderChanged) {  // Only award points for correct answer (success story)
+                  handleCorrectAnswer();
+                }
                 setShowAnswers(true);
               }}
             />
@@ -157,10 +223,14 @@ function Game() {
               showAnswer={showAnswers}
               percent={orderChanged ? 100 - gameData?.percent : gameData?.percent}
               onClick={() => {
-                setShowAnswers(true)
+                if (!showAnswers && orderChanged) {  // Only award points for correct answer (success story)
+                  handleCorrectAnswer();
+                }
+                setShowAnswers(true);
               }}
             />
-          </motion.div></AnimatePresence>
+          </motion.div>
+        </AnimatePresence>
 
       </div>
       {
@@ -216,7 +286,7 @@ function Game() {
                   className="px-6 py-3 bg-gray-200 text-black rounded-lg hover:bg-gray-300 transition-all duration-200"
                   onClick={() => setShowBanner(false)}
                 >
-                  Not Now
+                  Maybe Later
                 </button>
               </div>
             </motion.div>
