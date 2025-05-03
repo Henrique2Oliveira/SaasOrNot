@@ -12,7 +12,7 @@ function Navbar() {
               </span>
             </div>
             <div className=' text-white font-oxanium text-sm sm:text-lg mt-2 px-0 md:px-16 text-center cursor-pointer'>
-              Level up your startup intuition
+              Build your startup instinct skills
             </div>
           </Link>
         </div>
