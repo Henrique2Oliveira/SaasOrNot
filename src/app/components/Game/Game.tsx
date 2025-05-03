@@ -75,7 +75,7 @@ function Game() {
       }
     }
   };
-  
+
   const handleShare = async () => {
     if (navigator.share) {
       try {
@@ -175,39 +175,47 @@ function Game() {
 
   if (points >= 50) {
     return (
-      <div className="flex flex-col items-center justify-center h-screen text-center">
-        <h1 className="text-4xl md:text-6xl font-bold mb-8">🎉 Congratulations! 🎉</h1>
-        <p className="text-xl md:text-2xl mb-4">You&apos;ve reached the highest level: {PlayerLevel.CEO}</p>
+      <div className="flex flex-col items-center justify-center h-screen text-center md:px-16">
+        <h1 className="text-2xl md:text-6xl font-bold mb-8 inline">🎉 Congratulations! 🎉</h1>
+        <p className="text-[1rem] md:text-2xl mb-4">You&apos;ve reached the highest level: {PlayerLevel.CEO}</p>
         <p className="text-lg mb-8">You&apos;re a true startup visionary!</p>
-        <button
-          className="px-6 py-3 bg-[#dfbf70] text-white rounded-lg font-bold hover:bg-[#9e902b] transition-all duration-200"
-          onClick={() => {
-            setPoints(0);
-            setLevel(PlayerLevel.INTERN);
-            localStorage.setItem('points', '0');
-            localStorage.setItem('level', PlayerLevel.INTERN);
-            setId(1);
-          }}
-        >
-          Start Over
-        </button>
+        <div className="flex flex-col items-center gap-4 md:flex-row md:gap-8">
+          <button
+            className="px-6 py-3 bg-[#2fba17] text-white rounded-lg font-bold cursor-pointer hover:bg-[#3eda40] transition-all duration-200"
+            onClick={() => {
+              setPoints(0);
+              setLevel(PlayerLevel.INTERN);
+              localStorage.setItem('points', '0');
+              localStorage.setItem('level', PlayerLevel.INTERN);
+              setId(1);
+            }}
+          >
+            Start Over
+          </button>
+          <p className="text-lg md:text-2xl">Share your achievement with friends!</p>
+          <button onClick={handleShare} className="p-2 font-oxanium rounded cursor-pointer bg-blue-600 text-white hover:bg-blue-700">
+            Share
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col items-center h-fit min-h-screen justify-center pb-20">
-      <div className="w-full max-w-4xl mx-auto px-4 py-2 bg-[#29244E] rounded-lg mb-4 flex justify-between items-center">
+      <div className="w-full max-w-4xl mx-auto px-4 py-2 bg-[#29244E] rounded-lg mb-4 flex justify-between items-center font-oxanium">
         <div className="text-sm md:text-base">
           <span className="font-bold">Level:</span> {level}
         </div>
-        <div className="text-sm md:text-base">
-          <span className="font-bold">Points:</span> {points}/50
+        <div className="text-sm md:text-base text-[rgba(255,255,255,0.75)]">
+          <span className="font-bold">Points:</span> <span className="text-[rgba(255,255,255,0.46)]">{points}/50</span>
         </div>
-      </div>
-        <button onClick={handleShare} className="p-2 rounded bg-blue-600 text-white hover:bg-blue-700">
+        <button onClick={handleShare} className="p-2 rounded-2xl cursor-pointer bg-blue-600 text-white hover:bg-blue-700">
           Share
         </button>
+      </div>
+
+
       <h1 className="text-2xl md:text-5xl font-pacifico text-center my-12">
         Which startup actually worked?
       </h1>
