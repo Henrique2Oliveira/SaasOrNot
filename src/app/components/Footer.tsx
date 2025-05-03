@@ -6,7 +6,7 @@ function Footer() {
           Want to get in touch? Reach out to{" "}
           <a
             href="mailto:contact@startuporflop.com"
-            className="text-white hover:underline"
+            className="text-white hover:underline break-words"
           >
             contact@startuporflop.com
           </a>

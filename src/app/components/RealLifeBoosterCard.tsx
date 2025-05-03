@@ -14,7 +14,7 @@ const RealLifeBoosterCard = () => {
       <div className="flex flex-col mx-2 justify-center text-[1rem] md:text-1xl lg:text-2xl md:w-[80%] text-center font-oxanium">
         {boosts.map((boost, boostIndex) => (
           <div key={boostIndex}>
-            <h2 className="text-3xl md:text-5xl my-7 text-center">{boost.category}</h2>
+            <h2 className="text-3xl md:text-5xl my-7 text-center ">{boost.category}</h2>
             <p className='text-sm md:text-base lg:text-lg'>{boost.categoryText}</p>
             <ul className="justify-center flex flex-wrap p-2 gap-4">
               {boost.examples.map((example, exampleIndex) => (

@@ -7,12 +7,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 enum PlayerLevel {
-  INTERN = "Intern",
-  PRODUCT_MANAGER = "Product Manager",
-  VP = "VP of Product",
-  CTO = "CTO",
-  CEO = "CEO"
+  INTERN = "Intern 🧑‍💼",
+  PRODUCT_MANAGER = "Product Manager 📊",
+  VP = "VP of Product 🧠",
+  CTO = "CTO 💻",
+  CEO = "CEO 👑"
 }
+
 
 interface GameData {
   id: number;
@@ -39,6 +40,7 @@ function Game() {
   const [level, setLevel] = useState<PlayerLevel>(PlayerLevel.INTERN);
   const [fetchCount, setFetchCount] = useState(0);
   const [showBanner, setShowBanner] = useState(false);
+  const maxValueDB = 50; // Maximum points
 
   // Initialize points and level from localStorage after mount
   useEffect(() => {
@@ -173,7 +175,7 @@ function Game() {
     );
   }
 
-  if (points >= 50) {
+  if (points >= maxValueDB) { // change if new data is added to db increase number of points above 50
     return (
       <div className="flex flex-col items-center justify-center h-screen text-center md:px-16">
         <h1 className="text-2xl md:text-6xl font-bold mb-8 inline">🎉 Congratulations! 🎉</h1>
@@ -208,9 +210,9 @@ function Game() {
           <span className="font-bold">Level:</span> {level}
         </div>
         <div className="text-sm md:text-base text-[rgba(255,255,255,0.75)]">
-          <span className="font-bold">Points:</span> <span className="text-[rgba(255,255,255,0.46)]">{points}/50</span>
+          <span className="font-bold">Points:</span> <span className="text-[rgba(255,255,255,0.46)]">{points}/{maxValueDB}</span>
         </div>
-        <button onClick={handleShare} className="p-2 rounded-2xl cursor-pointer bg-blue-600 text-white hover:bg-blue-700">
+        <button onClick={handleShare} className="p-1 px-2 rounded cursor-pointer bg-blue-600 text-white hover:bg-blue-700">
           Share
         </button>
       </div>
