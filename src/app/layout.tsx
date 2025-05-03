@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
 import { GoogleAnalytics } from '@next/third-parties/google'
- 
+
 const pacifico = Pacifico({
   subsets: ['latin'],
   weight: '400', // Pacifico only has 400
@@ -41,7 +41,6 @@ export default function RootLayout({
         <Navbar />
 
         <GoogleAnalytics gaId="G-8MN2QNM2YX" />
-
         {children}
         <Footer />
       </body>
