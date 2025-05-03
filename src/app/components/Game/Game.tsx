@@ -35,18 +35,22 @@ function Game() {
   const [orderChanged, setOrderChanged] = useState(Math.random() < 0.5);
   const [showAnswers, setShowAnswers] = useState(false);
   const [id, setId] = useState(1);
-
-  const [points, setPoints] = useState(() => {
-    const savedPoints = localStorage.getItem('points');
-    return savedPoints ? parseInt(savedPoints, 10) : 0;
-  });
-  const [level, setLevel] = useState(() => {
-    const savedLevel = localStorage.getItem('level');
-    return savedLevel || PlayerLevel.INTERN;
-  });
-  
+  const [points, setPoints] = useState(0);
+  const [level, setLevel] = useState<PlayerLevel>(PlayerLevel.INTERN);
   const [fetchCount, setFetchCount] = useState(0);
   const [showBanner, setShowBanner] = useState(false);
+
+  // Initialize points and level from localStorage after mount
+  useEffect(() => {
+    const savedPoints = localStorage.getItem('points');
+    const savedLevel = localStorage.getItem('level');
+    if (savedPoints) {
+      setPoints(parseInt(savedPoints, 10));
+    }
+    if (savedLevel) {
+      setLevel(savedLevel as PlayerLevel);
+    }
+  }, []);
 
   const getNextLevel = (currentPoints: number): PlayerLevel => {
     if (currentPoints >= 40) return PlayerLevel.CEO;
@@ -59,12 +63,16 @@ function Game() {
   const handleCorrectAnswer = () => {
     const newPoints = points + 1;
     setPoints(newPoints);
-    localStorage.setItem('points', newPoints.toString());
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('points', newPoints.toString());
+    }
 
     const newLevel = getNextLevel(newPoints);
     if (newLevel !== level) {
       setLevel(newLevel);
-      localStorage.setItem('level', newLevel);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('level', newLevel);
+      }
     }
   };
   
@@ -99,11 +107,11 @@ function Game() {
           setId(1);
         } else {
           setGameData(data);
-          const newFetchCount = fetchCount + 1;
+          const newFetchCount = fetchCount + 1; // Increment fetch count
           setFetchCount(newFetchCount);
 
           if (newFetchCount % 5 === 0) {
-            setShowBanner(true);
+            setShowBanner(true); //show ad banner every 5 fetches
           }
         }
         setShowAnswers(false);
@@ -165,6 +173,28 @@ function Game() {
     );
   }
 
+  if (points >= 50) {
+    return (
+      <div className="flex flex-col items-center justify-center h-screen text-center">
+        <h1 className="text-4xl md:text-6xl font-bold mb-8">🎉 Congratulations! 🎉</h1>
+        <p className="text-xl md:text-2xl mb-4">You&apos;ve reached the highest level: {PlayerLevel.CEO}</p>
+        <p className="text-lg mb-8">You&apos;re a true startup visionary!</p>
+        <button
+          className="px-6 py-3 bg-[#dfbf70] text-white rounded-lg font-bold hover:bg-[#9e902b] transition-all duration-200"
+          onClick={() => {
+            setPoints(0);
+            setLevel(PlayerLevel.INTERN);
+            localStorage.setItem('points', '0');
+            localStorage.setItem('level', PlayerLevel.INTERN);
+            setId(1);
+          }}
+        >
+          Start Over
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col items-center h-fit min-h-screen justify-center pb-20">
       <div className="w-full max-w-4xl mx-auto px-4 py-2 bg-[#29244E] rounded-lg mb-4 flex justify-between items-center">
@@ -174,10 +204,10 @@ function Game() {
         <div className="text-sm md:text-base">
           <span className="font-bold">Points:</span> {points}/50
         </div>
+      </div>
         <button onClick={handleShare} className="p-2 rounded bg-blue-600 text-white hover:bg-blue-700">
           Share
         </button>
-      </div>
       <h1 className="text-2xl md:text-5xl font-pacifico text-center my-12">
         Which startup actually worked?
       </h1>
