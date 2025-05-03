@@ -21,8 +21,8 @@ const oxanium = Oxanium({
 })
 
 export const metadata: Metadata = {
-  title: "SaaS or Not - guess startup ideas",
-  description: "SaaS or Not is a fast-paced, addictive game where you guess which startup ideas turned into real SaaS success stories — and which ones crashed and burned test your instincts.",
+  title: "Startup or Flop - guess startup ideas",
+  description: "Startup or Flop  is a fast-paced, addictive game where you guess which startup ideas turned into real SaaS success stories — and which ones crashed and burned test your instincts.",
 };
 
 export default function RootLayout({
