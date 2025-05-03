@@ -35,6 +35,7 @@ function Game() {
   const [orderChanged, setOrderChanged] = useState(Math.random() < 0.5);
   const [showAnswers, setShowAnswers] = useState(false);
   const [id, setId] = useState(1);
+
   const [points, setPoints] = useState(() => {
     const savedPoints = localStorage.getItem('points');
     return savedPoints ? parseInt(savedPoints, 10) : 0;
@@ -43,6 +44,7 @@ function Game() {
     const savedLevel = localStorage.getItem('level');
     return savedLevel || PlayerLevel.INTERN;
   });
+  
   const [fetchCount, setFetchCount] = useState(0);
   const [showBanner, setShowBanner] = useState(false);
 

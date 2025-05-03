@@ -32,8 +32,6 @@ export default function RootLayout({
     <html lang="en" >
       <head>
         <meta name="color-scheme" content="light" />
-
-
       </head>
       <body
         className={`${pacifico.variable} ${oxanium.variable} antialiased`}
