@@ -6,7 +6,7 @@ export default function Home() {
     <div className="flex flex-col items-center justify-center min-h-screen p-3 md:pb-45 ">
       <Game />
 
-      <hr className="md:w-[80%] w-[100%] my-5 text-[#747474]" />
+      <hr className="md:w-[80%] w-[100%] my-5 text-[#d4d4d4]" />
 
       <RealLifeBoosterCard />
       

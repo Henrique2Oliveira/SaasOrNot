@@ -5,7 +5,6 @@ import { useState, useEffect } from 'react';
 import GameCard from "./GameCard"
 import Image from "next/image";
 import Link from "next/link";
-import { sendGAEvent } from '@next/third-parties/google'
 
 enum PlayerLevel {
   INTERN = "Intern 🧑‍💼",
@@ -239,7 +238,6 @@ function Game() {
               showAnswer={showAnswers}
               percent={orderChanged ? gameData?.percent : 100 - gameData?.percent}
               onClick={() => {
-                sendGAEvent({ event: 'buttonClicked', value: gameData })
                 if (!showAnswers && !orderChanged) {  // Only award points for correct answer (success story)
                   handleCorrectAnswer();
                 }
@@ -267,7 +265,7 @@ function Game() {
               showAnswer={showAnswers}
               percent={orderChanged ? 100 - gameData?.percent : gameData?.percent}
               onClick={() => {
-                sendGAEvent({ event: 'buttonClicked', value: gameData })
+                
                 if (!showAnswers && orderChanged) {  // Only award points for correct answer (success story)
                   handleCorrectAnswer();
                 }

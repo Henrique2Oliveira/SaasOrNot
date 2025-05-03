@@ -6,9 +6,9 @@ import Link from "next/link";
 const RealLifeBoosterCard = () => {
   return (
     <>
-      <div className="text-center my-6 mx-2">
-        <h1 className="text-3xl md:text-5xl font-oxanium mb-4">Your <b className="underline">Road Map</b> to Startup Success</h1>
-        <p className="text-[#e4e4e4] text-1xl md:text-2xl font-oxanium pb-4">Avoid the mistakes 90% of startups make.</p>
+      <div className="text-center my-6 mx-2 py-10">
+        <h1 className="text-3xl md:text-5xl font-oxanium mb-4">Your <b>Road Map</b> to Startup Success</h1>
+        <p className="text-[#e4e4e4] text-1xl md:text-2xl font-oxanium ">  Build smarter, launch faster, and skip the costly startup pitfalls. <br />Avoid the mistakes 90% of startups make.</p>
       </div>
 
       <div className="flex flex-col mx-2 justify-center text-[1rem] md:text-1xl lg:text-2xl md:w-[80%] text-center font-oxanium">

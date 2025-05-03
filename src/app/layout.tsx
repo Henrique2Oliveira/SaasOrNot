@@ -5,7 +5,7 @@ import { Pacifico, Oxanium } from 'next/font/google'
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { Analytics } from "@vercel/analytics/react"
 
 const pacifico = Pacifico({
   subsets: ['latin'],
@@ -35,12 +35,9 @@ export default function RootLayout({
       <head>
         <meta name="color-scheme" content="light" />
       </head>
-      <body
-        className={`${pacifico.variable} ${oxanium.variable} antialiased`}
-      >
+      <body className={`${pacifico.variable} ${oxanium.variable} antialiased`}>
         <Navbar />
-
-        <GoogleAnalytics gaId="G-8MN2QNM2YX" />
+        <Analytics />
         {children}
         <Footer />
       </body>
