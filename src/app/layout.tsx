@@ -4,9 +4,9 @@ import { Pacifico, Oxanium } from 'next/font/google'
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Script from 'next/script';
-import Analytics from './analytics/analytics'; // ajuste o path se necessário
 
+import { GoogleAnalytics } from '@next/third-parties/google'
+ 
 const pacifico = Pacifico({
   subsets: ['latin'],
   weight: '400', // Pacifico only has 400
@@ -29,7 +29,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   return (
     <html lang="en" >
@@ -40,22 +39,9 @@ export default function RootLayout({
         className={`${pacifico.variable} ${oxanium.variable} antialiased`}
       >
         <Navbar />
-        {/* Google Analytics Scripts */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}', {
-              page_path: window.location.pathname,
-            });
-          `}
-        </Script>
-        <Analytics />
+
+        <GoogleAnalytics gaId="G-8MN2QNM2YX" />
+
         {children}
         <Footer />
       </body>
