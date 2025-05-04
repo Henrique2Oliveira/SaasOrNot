@@ -112,8 +112,8 @@ function Game() {
           const newFetchCount = fetchCount + 1; // Increment fetch count
           setFetchCount(newFetchCount);
 
-          if (newFetchCount % 5 === 0) {
-            setShowBanner(true); //show ad banner every 5 fetches
+          if (newFetchCount % 8 === 0) {
+            setShowBanner(true); //show ad banner every 7 fetches
           }
         }
         setShowAnswers(false);
