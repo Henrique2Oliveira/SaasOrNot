@@ -40,7 +40,7 @@ function Game() {
   const [level, setLevel] = useState<PlayerLevel>(PlayerLevel.INTERN);
   const [fetchCount, setFetchCount] = useState(0);
   const [showBanner, setShowBanner] = useState(false);
-  const maxValueDB = 50; // Maximum points
+  const maxValueDB = 50; // Maximum points tor each final
 
   // Initialize points and level from localStorage after mount
   useEffect(() => {
