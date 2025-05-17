@@ -22,7 +22,32 @@ const oxanium = Oxanium({
 
 export const metadata: Metadata = {
   title: "Startup or Flop - guess startup ideas",
-  description: "Startup or Flop  is a fast-paced, addictive game where you guess which startup ideas turned into real SaaS success stories — and which ones crashed and burned test your instincts.",
+  description:
+    "Startup or Flop is a fast-paced, addictive game where you guess which startup ideas turned into real SaaS success stories — and which ones crashed and burned. Test your instincts.",
+  openGraph: {
+    title: "Startup or Flop - guess startup ideas",
+    description:
+      "Startup or Flop is a fast-paced, addictive game where you guess which startup ideas turned into real SaaS success stories — and which ones crashed and burned. Test your instincts.",
+    url: "https://www.startuporflop.com",
+    type: "website",
+    images: [
+      {
+        url: "https://opengraph.b-cdn.net/production/images/47cac939-80e7-4cac-891e-103631ea7aaa.png?token=iuOOPyQAUmu6zkmUVYmtrUqeGjYTuIZ4NAB3VP-nXw0&height=197&width=500&expires=33283479945",
+        width: 500,
+        height: 197,
+        alt: "Startup or Flop preview image",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Startup or Flop - guess startup ideas",
+    description:
+      "Startup or Flop is a fast-paced, addictive game where you guess which startup ideas turned into real SaaS success stories — and which ones crashed and burned. Test your instincts.",
+    images: [
+      "https://opengraph.b-cdn.net/production/images/47cac939-80e7-4cac-891e-103631ea7aaa.png?token=iuOOPyQAUmu6zkmUVYmtrUqeGjYTuIZ4NAB3VP-nXw0&height=197&width=500&expires=33283479945",
+    ],
+  },
 };
 
 export default function RootLayout({
